@@ -1,0 +1,8 @@
+{
+  "name": "safa-arabic-college-website",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}

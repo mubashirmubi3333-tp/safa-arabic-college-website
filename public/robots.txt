@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://safa-arabic-college-website.safacollege.workers.dev/sitemap.xml

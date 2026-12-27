@@ -1,0 +1,16 @@
+{
+  "name": "Safa Arabic College, Pookkattiri",
+  "short_name": "Safa Arabic College",
+  "description": "Official public website of Safa Arabic College, Pookkattiri, Edayur, Valanchery — Affiliated to the University of Calicut.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0C0C14",
+  "theme_color": "#44142C",
+  "icons": [
+    {
+      "src": "./assets/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
