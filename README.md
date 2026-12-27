@@ -5,9 +5,8 @@ University-model public website for **Safa Arabic College, Pookkattiri, Edayur P
 ## Highlights
 - **Royal Burgundy Design System** (`#0C0C14`, `#44142C`, `#642444`, `#E4E4EC`, `#FFFFFF`) matching the Safa Student Portal.
 - **Bilingual (English / മലയാളം)** instant switcher with saved preference.
-- **Verified University of Calicut Programmes**:
-  - BA Afsal-ul-Ulama in Arabic (Honours) — 40 seats
-  - Afzal-ul-Ulama Preliminary — 60 seats
+- **Verified University of Calicut Programme**:
+  - BA Afsal-ul-Ulama in Arabic (Honours) — 40 approved seats (FYUGP)
 - **Career & Higher Studies Scope Explorer** (Higher Studies, India & Kerala Careers, Gulf & International, Competitive Exams).
 - **Live Portal Integration** (read-only public REST fetch from `safa-arabic-edu-hub` Firebase for approved Notices and Arabic Day `Team Ar-Raad` vs `Team Al-Barq` house standings).
 - **Admissions Guide & Quick Enquiry** (opens pre-filled official email or copies enquiry text).
