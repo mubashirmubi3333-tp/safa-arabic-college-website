@@ -12,7 +12,7 @@ University-model public website for **Safa Arabic College, Pookkattiri, Edayur P
 - **Admissions Guide & Quick Enquiry** (opens pre-filled official email or copies enquiry text).
 - **Real Campus & Outreach Gallery** with lightbox viewer + direct Instagram link.
 - **SEO & Accessibility**: Semantic HTML5, Open Graph, JSON-LD `CollegeOrUniversity` schema, `robots.txt`, `sitemap.xml`, keyboard-friendly navigation.
-- **Student Portal Link**: Links cleanly to `https://safa-arabic-college-portal.safacollege.workers.dev` (Teacher/Admin URLs remain strictly private).
+- **University-Style Portal Access**: Prominent **Student Portal** link (`https://safa-arabic-college-portal.safacollege.workers.dev`), plus a discreet **Staff Login** modal (footer & mobile drawer footer) opening the separate existing `teacher.html` and `admin.html` routes (`rel="nofollow"`) without combining or replacing authentication systems.
 
 ## Structure
 - `wrangler.jsonc` — Cloudflare Workers static asset configuration (`./public`).

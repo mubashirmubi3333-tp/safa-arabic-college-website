@@ -208,7 +208,18 @@
     foot_h_nav: "പേജ് ലിങ്കുകൾ",
     foot_h_uoc: "യൂണിവേഴ്സിറ്റി",
     foot_h_connect: "സ്റ്റുഡന്റ് ആക്സസ്",
-    foot_trust: "ഓർഫൻസ് എഡ്യൂക്കേഷണൽ ചാരിറ്റബിൾ ട്രസ്റ്റ്, എടയൂർ (രജി.)"
+    foot_trust: "ഓർഫൻസ് എഡ്യൂക്കേഷണൽ ചാരിറ്റബിൾ ട്രസ്റ്റ്, എടയൂർ (രജി.)",
+    staff_login_link: "സ്റ്റാഫ് ലോഗിൻ",
+    sm_kicker: "അംഗീകൃത സ്റ്റാഫ് മാത്രം",
+    sm_title: "സ്റ്റാഫ് ലോഗിൻ",
+    sm_lead: "അനുവദിച്ച പോർട്ടൽ തിരഞ്ഞെടുക്കുക. അധ്യാപകർക്കും അഡ്മിനിസ്ട്രേറ്റർമാർക്കും വെവ്വേറെ സുരക്ഷിത ലോഗിൻ സംവിധാനമാണ് ഉള്ളത്.",
+    sm_teacher_title: "ടീച്ചർ ലോഗിൻ",
+    sm_teacher_badge: "സ്റ്റാഫ്",
+    sm_teacher_desc: "ഹാജർ, ടൈംടേബിൾ, നോട്ടീസുകൾ, സ്റ്റഡി മെറ്റീരിയലുകൾ, ഇന്റേണൽ മാർക്കുകൾ.",
+    sm_admin_title: "അഡ്മിൻ ലോഗിൻ",
+    sm_admin_badge: "Firebase Auth",
+    sm_admin_desc: "അംഗീകൃത അഡ്മിനിസ്ട്രേറ്റർമാർ മാത്രം — വിദ്യാർത്ഥി-അധ്യാപക രേഖകൾ, ഫീസ്, റിസൾട്ടുകൾ, പോർട്ടൽ സെറ്റിംഗുകൾ.",
+    sm_note: "ഓരോ ഓപ്ഷനും അതിന്റെ സ്വന്തം സുരക്ഷിത ലോഗിൻ പേജാണ് തുറക്കുന്നത്. നിലവിലുള്ള ഓതന്റിക്കേഷൻ സംവിധാനങ്ങൾ പൂർണ്ണമായി വേറിട്ട് തന്നെ തുടരും."
   };
 
   // Scope Explorer data (EN + ML)
@@ -610,6 +621,40 @@
     });
   });
 
+  // Staff Login Modal
+  const staffModal = document.getElementById("staffLoginModal");
+  const staffModalBackdrop = document.getElementById("staffModalBackdrop");
+  const staffModalClose = document.getElementById("staffModalClose");
+  let lastStaffTrigger = null;
+
+  function openStaffModal(trigger) {
+    if (!staffModal) return;
+    lastStaffTrigger = trigger || null;
+    setDrawer(false);
+    staffModal.classList.add("open");
+    staffModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    setTimeout(() => staffModalClose?.focus(), 40);
+  }
+
+  function closeStaffModal() {
+    if (!staffModal || !staffModal.classList.contains("open")) return;
+    staffModal.classList.remove("open");
+    staffModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    if (lastStaffTrigger && typeof lastStaffTrigger.focus === "function") {
+      lastStaffTrigger.focus();
+    }
+    lastStaffTrigger = null;
+  }
+
+  document.querySelectorAll("[data-open-staff-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => openStaffModal(btn));
+  });
+  staffModalClose?.addEventListener("click", closeStaffModal);
+  staffModalBackdrop?.addEventListener("click", closeStaffModal);
+  staffModal?.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeStaffModal));
+
   lightboxClose?.addEventListener("click", closeLightbox);
   lightbox?.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
@@ -617,6 +662,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeLightbox();
+      closeStaffModal();
       setDrawer(false);
     }
   });

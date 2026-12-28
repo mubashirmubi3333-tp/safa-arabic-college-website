@@ -2274,3 +2274,279 @@ body.lang-ml .admin-name {
     padding: 22px 20px;
   }
 }
+
+/* ---------- Discreet Staff Login Link & Modal ---------- */
+.footer-meta-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.footer-sep {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.staff-login-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: color 0.18s var(--ease);
+  touch-action: manipulation;
+}
+
+.staff-login-trigger:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.drawer-staff-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 6px 0 2px;
+  color: var(--ink-subtle);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.18s;
+  touch-action: manipulation;
+}
+
+.drawer-staff-link:hover {
+  color: var(--depth);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Staff Login Modal */
+.staff-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.staff-modal.open {
+  display: flex;
+}
+
+.staff-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 12, 20, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.staff-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 460px);
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+  animation: staffModalIn 0.24s var(--ease);
+}
+
+@keyframes staffModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.staff-modal-head {
+  background: var(--grad-royal);
+  color: var(--white);
+  padding: 22px 24px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.staff-modal-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.staff-modal-title {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+body.lang-ml .staff-modal-title {
+  font-family: var(--font-ml);
+  font-size: 1.22rem;
+}
+
+.staff-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s;
+}
+
+.staff-modal-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.staff-modal-body {
+  padding: 22px 24px 24px;
+}
+
+.staff-modal-lead {
+  margin: 0 0 18px;
+  font-size: 0.89rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.staff-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.staff-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: var(--canvas);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.staff-option:hover {
+  background: var(--white);
+  border-color: var(--depth);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.staff-option-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+
+.staff-option-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--grad-royal);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.staff-option.admin-opt .staff-option-icon {
+  background: rgba(68, 20, 44, 0.10);
+  color: var(--depth);
+  border: 1px solid rgba(68, 20, 44, 0.22);
+}
+
+.staff-option-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--base);
+  margin-bottom: 2px;
+}
+
+.staff-option-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(68, 20, 44, 0.09);
+  color: var(--depth);
+}
+
+.staff-option-desc {
+  display: block;
+  font-size: 0.81rem;
+  color: var(--ink-muted);
+  line-height: 1.48;
+}
+
+.staff-option-arrow {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--depth);
+  flex-shrink: 0;
+}
+
+.staff-modal-note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+  line-height: 1.55;
+}
+
+@media (max-width: 520px) {
+  .staff-modal-head,
+  .staff-modal-body {
+    padding-inline: 18px;
+  }
+  .staff-option {
+    padding: 14px;
+  }
+  .footer-bottom {
+    padding-right: 0;
+    padding-bottom: 72px;
+  }
+}
