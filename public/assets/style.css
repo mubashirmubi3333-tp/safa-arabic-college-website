@@ -565,13 +565,30 @@ body.lang-ml .nav-link {
   z-index: 0;
 }
 
-.hero-media img {
+.hero-media img,
+.hero-media .hero-slide {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
   transform: scale(1.02);
   filter: saturate(0.95) contrast(1.04);
+  opacity: 0;
+  transition: opacity 1.4s var(--ease), transform 6s ease-out;
+}
+
+.hero-media .hero-slide.active {
+  opacity: 1;
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media .hero-slide {
+    transition: none;
+    transform: none;
+  }
 }
 
 .hero-scrim {
@@ -1573,25 +1590,74 @@ body.lang-ml .hero-subtitle {
   text-align: left;
 }
 
-.gallery-card img {
+.gallery-card img,
+.gallery-card .gallery-slide {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.55s var(--ease);
+  opacity: 0;
+  transition: opacity 0.9s var(--ease), transform 0.65s var(--ease);
 }
 
-.gallery-card:hover img {
-  transform: scale(1.045);
+.gallery-card.outreach-card .gallery-slide {
+  object-position: center 32%;
+}
+
+.gallery-card .gallery-slide.active {
+  opacity: 1;
+}
+
+.gallery-card:hover .gallery-slide.active {
+  transform: scale(1.04);
 }
 
 .gallery-caption {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 46px 20px 18px;
+  z-index: 2;
+  padding: 52px 72px 18px 20px;
   background: linear-gradient(180deg, transparent 0%, rgba(12, 12, 20, 0.88) 100%);
   color: var(--white);
+  pointer-events: none;
+}
+
+.slider-dots {
+  position: absolute;
+  right: 16px;
+  bottom: 20px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(12, 12, 20, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.slider-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.46);
+  cursor: pointer;
+  transition: width 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.slider-dot.active {
+  width: 18px;
+  background: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card .gallery-slide {
+    transition: none;
+  }
 }
 
 .gallery-caption strong {

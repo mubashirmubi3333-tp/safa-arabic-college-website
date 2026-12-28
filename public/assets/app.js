@@ -783,13 +783,137 @@
   const yr = document.getElementById("copyYear");
   if (yr) yr.textContent = String(new Date().getFullYear());
 
+  // ---------- Auto-Sliding Hero Background & Gallery Carousels ----------
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Hero background crossfade (campus.jpg <-> campus-2.jpg)
+  const heroSlides = document.querySelectorAll("#heroSlider .hero-slide");
+  if (heroSlides.length > 1 && !prefersReducedMotion) {
+    let heroIdx = 0;
+    setInterval(() => {
+      heroSlides[heroIdx].classList.remove("active");
+      heroIdx = (heroIdx + 1) % heroSlides.length;
+      heroSlides[heroIdx].classList.add("active");
+    }, 6000);
+  }
+
+  // 2. Gallery Card Carousels (Campus Photos & Outreach/NSS Camp Photos)
+  const galleryControllers = [];
+  document.querySelectorAll("[data-gallery-carousel]").forEach((card, cardOrder) => {
+    const slides = Array.from(card.querySelectorAll(".gallery-slide"));
+    const dots = Array.from(card.querySelectorAll(".slider-dot"));
+    const titleEl = card.querySelector(".gallery-caption strong");
+    const subEl = card.querySelector(".gallery-caption span");
+    if (!slides.length) return;
+
+    let idx = 0;
+    let timer = null;
+    const intervalMs = Number(card.getAttribute("data-interval")) || 4500;
+    const startDelayMs = cardOrder * 2100; // Stagger transitions across cards
+
+    function renderSlide(i) {
+      idx = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => s.classList.toggle("active", n === idx));
+      dots.forEach((d, n) => {
+        const active = n === idx;
+        d.classList.toggle("active", active);
+        d.setAttribute("aria-pressed", String(active));
+      });
+      const activeSlide = slides[idx];
+      const t = currentLang === "ml"
+        ? (activeSlide.dataset.titleMl || activeSlide.dataset.titleEn || "")
+        : (activeSlide.dataset.titleEn || "");
+      const s = currentLang === "ml"
+        ? (activeSlide.dataset.subMl || activeSlide.dataset.subEn || "")
+        : (activeSlide.dataset.subEn || "");
+      if (titleEl && t) titleEl.textContent = t;
+      if (subEl && s) subEl.textContent = s;
+
+      // Keep Lightbox button synced with the currently displayed photo
+      card.dataset.currentSrc = activeSlide.getAttribute("src") || "";
+      card.dataset.currentCaption = t && s ? `${t} — ${s}` : (t || s || "");
+    }
+
+    function startTimer() {
+      if (prefersReducedMotion || slides.length < 2) return;
+      stopTimer();
+      timer = setInterval(() => renderSlide(idx + 1), intervalMs);
+    }
+
+    function stopTimer() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    // Manual dot navigation (stop bubbling so clicking a dot does NOT open Lightbox)
+    dots.forEach((dot, n) => {
+      dot.addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderSlide(n);
+        startTimer();
+      });
+    });
+
+    // Clicking the card image opens the CURRENTLY visible slide in the Lightbox
+    function openActiveInLightbox() {
+      if (!lightbox || !lightboxImg || !lightboxCaption) return;
+      lightboxImg.src = card.dataset.currentSrc || slides[idx].getAttribute("src") || "";
+      lightboxImg.alt = card.dataset.currentCaption || "";
+      lightboxCaption.textContent = card.dataset.currentCaption || "";
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".slider-dot")) return;
+      openActiveInLightbox();
+    });
+    card.addEventListener("keydown", (e) => {
+      if (e.target.closest(".slider-dot")) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openActiveInLightbox();
+      }
+    });
+
+    // Pause auto-slide on hover / focus for comfortable viewing
+    card.addEventListener("mouseenter", stopTimer);
+    card.addEventListener("mouseleave", startTimer);
+    card.addEventListener("focusin", stopTimer);
+    card.addEventListener("focusout", startTimer);
+
+    renderSlide(0);
+    if (!prefersReducedMotion && slides.length > 1) {
+      setTimeout(startTimer, startDelayMs);
+    }
+
+    galleryControllers.push(() => renderSlide(idx));
+  });
+
+  // Update gallery slide captions cleanly whenever language switches
+  const origApplyLanguage = applyLanguage;
+  function applyLanguageWithSliders(lang) {
+    origApplyLanguage(lang);
+    galleryControllers.forEach((fn) => fn());
+  }
+
+  document.getElementById("langEnBtn")?.addEventListener("click", () => {
+    galleryControllers.forEach((fn) => fn());
+  });
+  document.getElementById("langMlBtn")?.addEventListener("click", () => {
+    galleryControllers.forEach((fn) => fn());
+  });
+
   // Initialize
   let savedLang = "en";
   try {
     if (localStorage.getItem("safa_site_lang") === "ml") savedLang = "ml";
   } catch (_) {}
 
-  applyLanguage(savedLang);
+  applyLanguageWithSliders(savedLang);
   renderNotices([], false);
   loadPublicPortalData();
 })();

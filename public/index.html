@@ -144,13 +144,14 @@
   <main id="mainContent">
     <!-- Hero Section -->
     <section class="hero" id="home">
-      <div class="hero-media">
-        <img src="./assets/campus.jpg" alt="Safa Arabic College Campus Building at Pookkattiri, Valanchery" fetchpriority="high" />
+      <div class="hero-media" id="heroSlider">
+        <img class="hero-slide active" src="./assets/campus.jpg" alt="Safa Arabic College Campus Building at Pookkattiri, Valanchery" fetchpriority="high" />
+        <img class="hero-slide" src="./assets/campus-2.jpg" alt="Safa Arabic College Courtyard View at Pookkattiri, Valanchery" />
         <div class="hero-scrim"></div>
       </div>
       <div class="container">
         <div class="hero-content">
-          <p class="hero-arabic" lang="ar">اقْرَأْ بِاسْمِ رَبِّكَ</p>
+          <p class="hero-arabic" lang="ar">كلية صفا العربية</p>
           <span class="hero-eyebrow" data-i18n="hero_eyebrow">Affiliated to University of Calicut • Est. 1998</span>
           <h1 class="hero-title" data-i18n="hero_title">Shaping Scholars of Arabic Heritage &amp; Modern Futures</h1>
           <p class="hero-subtitle" data-i18n="hero_subtitle">Safa Arabic College, Pookkattiri — a serene hillside campus near Valanchery nurturing fluency in Arabic, ethical leadership, and global career readiness under the Orphans Educational Charitable Trust.</p>
@@ -600,21 +601,53 @@
         </div>
 
         <div class="gallery-grid reveal">
-          <button type="button" class="gallery-card" data-lightbox="./assets/campus.jpg" data-caption="Safa Arabic College Main Building — Pookkattiri, Edayur, Valanchery">
-            <img src="./assets/campus.jpg" alt="Main three-storey building of Safa Arabic College surrounded by greenery" />
+          <div class="gallery-card" role="button" tabindex="0" data-gallery-carousel data-interval="4600" aria-label="Campus buildings photo gallery — click to zoom">
+            <img class="gallery-slide active" src="./assets/campus.jpg" alt="Main three-storey building of Safa Arabic College surrounded by greenery"
+              data-title-en="Main Academic Block"
+              data-sub-en="Pookkattiri Hilltop Campus, Edayur"
+              data-title-ml="പ്രധാന അക്കാദമിക് കെട്ടിടം"
+              data-sub-ml="പൂക്കാട്ടിരി ഹിൽടോപ്പ് ക്യാമ്പസ്, എടയൂർ" />
+            <img class="gallery-slide" src="./assets/campus-2.jpg" alt="Safa Arabic College courtyard and red-accented facade view"
+              data-title-en="Campus Courtyard View"
+              data-sub-en="Safa Arabic College, Pookkattiri"
+              data-title-ml="ക്യാമ്പസ് മുറ്റവും കെട്ടിടവും"
+              data-sub-ml="സഫ അറബിക് കോളേജ്, പൂക്കാട്ടിരി" />
             <div class="gallery-caption">
               <strong data-i18n="gal1_t">Main Academic Block</strong>
               <span data-i18n="gal1_s">Pookkattiri Hilltop Campus, Edayur</span>
             </div>
-          </button>
+            <div class="slider-dots" role="group" aria-label="Campus photos">
+              <button type="button" class="slider-dot active" aria-label="Campus photo 1" aria-pressed="true"></button>
+              <button type="button" class="slider-dot" aria-label="Campus photo 2" aria-pressed="false"></button>
+            </div>
+          </div>
 
-          <button type="button" class="gallery-card" data-lightbox="./assets/outreach.jpg" data-caption="Student Community Outreach Visit at Aashraya Special School">
-            <img src="./assets/outreach.jpg" alt="Safa Arabic College students and faculty during community visit to Aashraya Special School" />
+          <div class="gallery-card outreach-card" role="button" tabindex="0" data-gallery-carousel data-interval="4600" aria-label="Community outreach and camp photo gallery — click to zoom">
+            <img class="gallery-slide active" src="./assets/outreach.jpg" alt="Safa Arabic College students and faculty during community visit to Aashraya Special School"
+              data-title-en="Community Outreach Visit"
+              data-sub-en="Aashraya Special School — Student Initiative"
+              data-title-ml="സാമൂഹിക സേവന സന്ദർശനം"
+              data-sub-ml="ആശ്രയ സ്പെഷ്യൽ സ്കൂൾ — വിദ്യാർത്ഥി കൂട്ടായ്മ" />
+            <img class="gallery-slide" src="./assets/shanthi-1.jpg" alt="Safa Arabic College students visiting Shanthi Bhavanam, Poovanchina, Randathani"
+              data-title-en="Social Service Visit"
+              data-sub-en="Shanthi Bhavanam, Poovanchina, Randathani"
+              data-title-ml="സാമൂഹിക സേവന സന്ദർശനം"
+              data-sub-ml="ശാന്തി ഭവനം, പൂവഞ്ചിന, രണ്ടത്താണി" />
+            <img class="gallery-slide" src="./assets/shanthi-2.jpg" alt="Student outreach group photograph at Shanthi Bhavanam, Randathani"
+              data-title-en="Student Outreach Camp"
+              data-sub-en="Shanthi Bhavanam, Randathani — Malappuram"
+              data-title-ml="വിദ്യാർത്ഥി സേവന ക്യാമ്പ്"
+              data-sub-ml="ശാന്തി ഭവനം, രണ്ടത്താണി — മലപ്പുറം" />
             <div class="gallery-caption">
               <strong data-i18n="gal2_t">Community Outreach Visit</strong>
               <span data-i18n="gal2_s">Aashraya Special School — Student Initiative</span>
             </div>
-          </button>
+            <div class="slider-dots" role="group" aria-label="Outreach photos">
+              <button type="button" class="slider-dot active" aria-label="Outreach photo 1" aria-pressed="true"></button>
+              <button type="button" class="slider-dot" aria-label="Outreach photo 2" aria-pressed="false"></button>
+              <button type="button" class="slider-dot" aria-label="Outreach photo 3" aria-pressed="false"></button>
+            </div>
+          </div>
 
           <div class="campus-side">
             <div class="houses-card">
